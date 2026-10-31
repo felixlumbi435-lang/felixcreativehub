@@ -164,7 +164,7 @@ function ContactPage() {
                   </p>
                   <div className="mt-5 flex gap-2">
                     {SOCIALS.map((social, i) => {
-                      const Icon = SOCIAL_ICONS[i];
+                      const Icon = SOCIAL_ICONS[i] ?? Instagram;
                       return (
                         <a
                           key={social.label}

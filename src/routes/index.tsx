@@ -132,7 +132,7 @@ function Index() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {SERVICES.map((service, i) => {
-              const Icon = SERVICE_ICONS[i];
+              const Icon = SERVICE_ICONS[i] ?? Palette;
               return (
                 <Reveal key={service.id} delay={i * 120}>
                   <Link
