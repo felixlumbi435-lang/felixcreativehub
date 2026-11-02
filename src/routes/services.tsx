@@ -97,7 +97,7 @@ function ServicesPage() {
         <section className="section-pad pt-4">
           <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
             {SERVICES.map((service, i) => {
-              const Icon = SERVICE_ICONS[i];
+              const Icon = SERVICE_ICONS[i] ?? Palette;
               return (
                 <Reveal key={service.id} delay={i * 80}>
                   <article
