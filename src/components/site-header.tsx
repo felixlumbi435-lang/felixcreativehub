@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { SITE, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import brandMark from "@/assets/brand-mark.jpg";
+import fchMark from "@/assets/logo-fch-mark.png.asset.json";
 
 const NAV = [
   { label: "Home", to: "/" },
@@ -49,11 +49,11 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 md:h-20">
           <Link to="/" className="group flex items-center gap-3">
             <img
-              src={brandMark}
+              src={fchMark.url}
               alt="Felix Creative Hub logo"
-              className="h-9 w-9 rounded-xl object-cover ring-1 ring-border transition-transform duration-500 group-hover:scale-105 md:h-10 md:w-10"
-              width={40}
-              height={40}
+              className="h-9 w-auto transition-transform duration-500 group-hover:scale-105 md:h-10"
+              width={512}
+              height={222}
             />
             <span className="font-display text-sm font-bold tracking-[0.18em] text-foreground md:text-base">
               FELIX <span className="text-gradient">CREATIVE HUB</span>
