@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SITE, SOCIALS, whatsappLink, telLink } from "@/lib/site";
 import { SERVICES } from "@/lib/site";
-import brandMark from "@/assets/brand-mark.jpg";
+import fchMark from "@/assets/logo-fch-mark.png.asset.json";
 
 const SOCIAL_ICONS = [Instagram, Facebook, Music2, Twitter];
 
@@ -23,11 +23,11 @@ export function SiteFooter() {
           <div>
             <Link to="/" className="flex items-center gap-3">
               <img
-                src={brandMark}
+                src={fchMark.url}
                 alt="Felix Creative Hub logo"
-                className="h-10 w-10 rounded-xl object-cover ring-1 ring-border"
-                width={40}
-                height={40}
+                className="h-10 w-auto"
+                width={512}
+                height={222}
                 loading="lazy"
               />
               <span className="font-display text-sm font-bold tracking-[0.18em]">
