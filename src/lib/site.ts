@@ -20,8 +20,8 @@ export function telLink() {
 
 export const SOCIALS = [
   { label: "Instagram", href: "https://instagram.com/felixcreativehub" },
-  { label: "Facebook", href: "https://facebook.com/felixcreativehub" },
-  { label: "TikTok", href: "https://tiktok.com/@felixcreativehub" },
+  { label: "Facebook", href: "https://www.facebook.com/felixkinyanjui.ba" },
+  { label: "TikTok", href: "https://www.tiktok.com/@felixcreativehub1" },
   { label: "X", href: "https://x.com/felixcreativehub" },
 ];
 
