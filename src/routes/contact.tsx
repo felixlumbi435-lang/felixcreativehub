@@ -16,7 +16,7 @@ import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
 import { SITE, SOCIALS, whatsappLink, telLink } from "@/lib/site";
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute("/contact")({ staticData: { sitemap: true },
   component: ContactPage,
   head: () => ({
     meta: [

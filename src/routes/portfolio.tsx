@@ -9,7 +9,7 @@ import { PortfolioGrid } from "@/components/portfolio-grid";
 import { portfolioQueryOptions } from "@/lib/portfolio";
 import { whatsappLink } from "@/lib/site";
 
-export const Route = createFileRoute("/portfolio")({
+export const Route = createFileRoute("/portfolio")({ staticData: { sitemap: true },
   component: PortfolioPage,
   head: () => ({
     meta: [
