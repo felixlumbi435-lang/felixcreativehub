@@ -87,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Felix Creative Hub is a professional creative studio delivering graphic design, branding and video editing that makes businesses stand out and grow.",
       },
       { name: "author", content: "Felix Creative Hub" },
+      { name: "google-site-verification", content: "4EO0Nbl_J8l2e8NkFwoT-WzxIIcZSTS8aLgNWh7zDu4" },
       { property: "og:title", content: "Felix Creative Hub" },
       {
         property: "og:description",
