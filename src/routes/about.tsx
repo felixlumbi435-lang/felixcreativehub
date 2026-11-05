@@ -15,7 +15,7 @@ import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/lib/site";
 import aboutStudio from "@/assets/about-studio.jpg";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
   component: AboutPage,
   head: () => ({
     meta: [

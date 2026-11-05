@@ -20,7 +20,7 @@ import { SITE } from "@/lib/site";
 import heroBg from "@/assets/hero-bg.jpg";
 import aboutStudio from "@/assets/about-studio.jpg";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")({ staticData: { sitemap: true },
   component: Index,
   head: () => ({
     meta: [

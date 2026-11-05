@@ -17,7 +17,7 @@ import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Reveal } from "@/components/reveal";
 import { SERVICES, whatsappLink } from "@/lib/site";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services")({ staticData: { sitemap: true },
   component: ServicesPage,
   head: () => ({
     meta: [
