@@ -5,7 +5,7 @@ export const SITE = {
     "Your trusted creative partner for graphic design, branding, video editing and powerful visual communication.",
   phoneDisplay: "0741 447 740",
   phoneTel: "+254741447740",
-  email: "hello@felixcreativehub.com",
+  email: "felixlumbi435@gmail.com",
   whatsappDefaultMessage:
     "Hello Felix Creative Hub! I'd like to discuss a creative project.",
 };
