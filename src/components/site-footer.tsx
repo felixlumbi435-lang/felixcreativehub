@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SITE, SOCIALS, whatsappLink, telLink } from "@/lib/site";
 import { SERVICES } from "@/lib/site";
-import fchMark from "@/assets/logo-fch-mark.png.asset.json";
+import fchLogo from "@/assets/felix-creative-hub-logo-white.png.asset.json";
 
 const SOCIAL_ICONS = [Instagram, Facebook, Music2, Twitter];
 
@@ -23,16 +23,13 @@ export function SiteFooter() {
           <div>
             <Link to="/" className="flex items-center gap-3">
               <img
-                src={fchMark.url}
+                src={fchLogo.url}
                 alt="Felix Creative Hub logo"
-                className="h-10 w-auto"
-                width={512}
-                height={222}
+                className="h-12 w-auto"
+                width={227}
+                height={127}
                 loading="lazy"
               />
-              <span className="font-display text-sm font-bold tracking-[0.18em]">
-                FELIX <span className="text-gradient">CREATIVE HUB</span>
-              </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               A creative studio delivering professional, unique and memorable
