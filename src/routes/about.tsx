@@ -7,12 +7,13 @@ import {
   Check,
   ArrowRight,
   MessageCircle,
+  Phone,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Reveal } from "@/components/reveal";
-import { whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink, telLink } from "@/lib/site";
 import aboutStudio from "@/assets/about-studio.jpg";
 
 export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
@@ -25,13 +26,13 @@ export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
       {
         name: "description",
         content:
-          "Felix Creative Hub is a creative design studio focused on delivering professional, unique and memorable designs that help businesses grow.",
+          "Felix Creative Hub provides print, design, branding, website and digital marketing services to businesses in Nairobi, Kenya.",
       },
       { property: "og:title", content: "About Felix Creative Hub" },
       {
         property: "og:description",
         content:
-          "A creative design studio delivering professional, unique and memorable designs that help businesses grow.",
+          "A Nairobi creative studio for print design, branding, video editing, website development and digital marketing.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -87,8 +88,7 @@ function AboutPage() {
                 Design With <span className="text-gradient">Purpose</span>
               </h1>
               <p className="mt-5 text-muted-foreground sm:text-lg">
-                We are Felix Creative Hub — a creative design studio helping
-                businesses look the part they want to play.
+                We are {SITE.name}, serving businesses across {SITE.location} with print, creative and digital services.
               </p>
             </Reveal>
           </div>
@@ -115,11 +115,12 @@ function AboutPage() {
                   Your Creative <span className="text-gradient">Partner</span>
                 </h2>
                 <p className="mt-5 leading-relaxed text-muted-foreground">
-                  Felix Creative Hub is a creative design studio focused on
-                  delivering professional, unique and memorable designs that
-                  help businesses grow. We believe great design is more than
-                  decoration — it is communication, positioning and trust built
-                  into every visual your customers see.
+                  Felix Creative Hub serves Nairobi businesses with catalogues,
+                  flyers, brochures, business stationery, posters, banners,
+                  logo design, branding, video editing and online services. We
+                  believe great design is more than decoration — it is
+                  communication, positioning and trust built into every visual
+                  your customers see.
                 </p>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   From a single logo to a complete brand identity or a
@@ -188,6 +189,13 @@ function AboutPage() {
                 >
                   <MessageCircle className="h-5 w-5" />
                   Chat With Us
+                </a>
+                <a
+                  href={telLink()}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-8 py-4 font-semibold backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+                >
+                  <Phone className="h-4 w-4" />
+                  Call {SITE.phoneDisplay}
                 </a>
                 <Link
                   to="/portfolio"

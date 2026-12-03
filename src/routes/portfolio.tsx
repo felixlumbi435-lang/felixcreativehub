@@ -1,31 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { MessageCircle, ArrowRight } from "lucide-react";
+import { MessageCircle, ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Reveal } from "@/components/reveal";
 import { PortfolioGrid } from "@/components/portfolio-grid";
 import { portfolioQueryOptions } from "@/lib/portfolio";
-import { whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink, telLink } from "@/lib/site";
 
 export const Route = createFileRoute("/portfolio")({ staticData: { sitemap: true },
   component: PortfolioPage,
   head: () => ({
     meta: [
       {
-        title: "Portfolio — Logo, Poster, Banner, Branding & Video Work | Felix Creative Hub",
+        title: "Portfolio | Felix Creative Hub Design & Print Work in Nairobi",
       },
       {
         name: "description",
         content:
-          "Browse our latest graphic design, branding and video editing projects — logo designs, posters and flyers, banners, business branding, social media designs and video edits.",
+          "Browse Felix Creative Hub's design and print work for Nairobi, Kenya, including logos, posters, flyers, brochures, branding and banners.",
       },
-      { property: "og:title", content: "Portfolio — Felix Creative Hub" },
+      { property: "og:title", content: "Nairobi Design & Print Portfolio — Felix Creative Hub" },
       {
         property: "og:description",
         content:
-          "Real projects across graphic design, branding and video editing. Explore the gallery.",
+          "Explore print, design, branding and video projects from Felix Creative Hub in Nairobi, Kenya.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -53,8 +53,7 @@ function PortfolioPage() {
                 A Gallery of <span className="text-gradient">Bold Ideas</span>
               </h1>
               <p className="mt-5 text-muted-foreground sm:text-lg">
-                Filter by category to explore the kind of work we can create
-                for you.
+                Explore print, design, branding and video work for businesses in Nairobi, Kenya.
               </p>
             </Reveal>
           </div>
@@ -75,13 +74,20 @@ function PortfolioPage() {
               </h2>
               <div className="mt-9 flex flex-wrap justify-center gap-4">
                 <a
-                  href={whatsappLink()}
+                  href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a design or print project in Nairobi.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Start on WhatsApp
+                </a>
+                <a
+                  href={telLink()}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+                >
+                  <Phone className="h-4 w-4" />
+                  Call {SITE.phoneDisplay}
                 </a>
                 <Link
                   to="/contact"

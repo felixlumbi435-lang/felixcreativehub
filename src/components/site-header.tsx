@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Menu, X, MessageCircle } from "lucide-react";
-import { SITE, whatsappLink } from "@/lib/site";
+import { Menu, X, MessageCircle, Phone } from "lucide-react";
+import { SITE, whatsappLink, telLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import fchLogo from "@/assets/felix-creative-hub-logo-white.png.asset.json";
 
@@ -74,15 +74,23 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-2 lg:flex">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_-10px_color-mix(in_oklab,var(--color-primary)_70%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_-10px_color-mix(in_oklab,var(--color-primary)_70%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp Us
+              WhatsApp
+            </a>
+            <a
+              href={telLink()}
+              aria-label={`Call ${SITE.phoneDisplay}`}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+            >
+              <Phone className="h-4 w-4" />
+              Call
             </a>
           </div>
 
@@ -126,10 +134,17 @@ export function SiteHeader() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground"
+            className="mt-4 inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-semibold text-primary-foreground"
           >
             <MessageCircle className="h-5 w-5" />
-            Chat on WhatsApp — {SITE.phoneDisplay}
+            WhatsApp — {SITE.phoneDisplay}
+          </a>
+          <a
+            href={telLink()}
+            className="mt-2 inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-6 py-4 font-semibold text-foreground"
+          >
+            <Phone className="h-5 w-5" />
+            Call {SITE.phoneDisplay}
           </a>
         </div>
       </div>

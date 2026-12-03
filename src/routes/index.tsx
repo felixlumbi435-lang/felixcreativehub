@@ -4,8 +4,9 @@ import {
   ArrowRight,
   MessageCircle,
   Palette,
-  Layers,
-  Clapperboard,
+  Printer,
+  Globe,
+  Phone,
   Sparkles,
   ChevronDown,
 } from "lucide-react";
@@ -15,8 +16,7 @@ import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Reveal } from "@/components/reveal";
 import { PortfolioGrid } from "@/components/portfolio-grid";
 import { portfolioQueryOptions } from "@/lib/portfolio";
-import { SERVICES, whatsappLink, telLink } from "@/lib/site";
-import { SITE } from "@/lib/site";
+import { SERVICES, SITE, whatsappLink, telLink } from "@/lib/site";
 import heroBg from "@/assets/hero-bg.jpg";
 import aboutStudio from "@/assets/about-studio.jpg";
 
@@ -25,18 +25,18 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       {
-        title: "Felix Creative Hub — Graphic Design, Branding & Video Editing",
+        title: "Felix Creative Hub | Design, Print & Digital Services in Nairobi",
       },
       {
         name: "description",
         content:
-          "We bring your creative ideas to life. Felix Creative Hub is your trusted creative partner for graphic design, branding, video editing and powerful visual communication.",
+          "Felix Creative Hub offers catalogues, flyers, brochures, stationery, posters, banner printing, logo design, branding, video editing, website development and digital marketing in Nairobi, Kenya.",
       },
-      { property: "og:title", content: "Felix Creative Hub — We Bring Your Creative Ideas to Life" },
+      { property: "og:title", content: "Felix Creative Hub | Nairobi Design, Print & Digital Services" },
       {
         property: "og:description",
         content:
-          "Graphic design, branding and video editing from a professional creative studio. Explore our work and get in touch today.",
+          "Design, print and digital services for Nairobi businesses. Request a quote by WhatsApp or call 0741 447740.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
 
 function Index() {
   const { data: items } = useSuspenseQuery(portfolioQueryOptions);
-  const SERVICE_ICONS = [Palette, Layers, Clapperboard];
+  const SERVICE_ICONS = [Printer, Palette, Globe];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -69,15 +69,15 @@ function Index() {
           <div className="max-w-3xl">
             <div className="animate-fade-up glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">
               <Sparkles className="h-3.5 w-3.5" />
-              Felix Creative Hub · Creative Studio
+              {SITE.name} · {SITE.location} · Design, Print & Digital
             </div>
 
             <h1
               className="animate-fade-up mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "120ms" }}
             >
-              We Bring Your{" "}
-              <span className="text-gradient">Creative Ideas</span> to Life.
+              Design, Print & Digital{" "}
+              <span className="text-gradient">for Nairobi Businesses.</span>
             </h1>
 
             <p
@@ -88,21 +88,31 @@ function Index() {
             </p>
 
             <div
-              className="animate-fade-up mt-10 flex flex-wrap gap-4"
+              className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
               style={{ animationDelay: "360ms" }}
             >
+              <a
+                href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for my Nairobi business.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto sm:px-7"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Get a WhatsApp Quote
+              </a>
+              <a
+                href={telLink()}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-background/40 px-6 py-3.5 font-semibold text-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-accent/40 sm:w-auto sm:px-7"
+              >
+                <Phone className="h-4 w-4" />
+                Call {SITE.phoneDisplay}
+              </a>
               <Link
                 to="/portfolio"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-background/40 px-6 py-3.5 font-semibold text-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-accent/40 sm:w-auto sm:px-7"
               >
-                Explore Our Work
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-8 py-4 font-semibold text-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-accent/40"
-              >
-                Get In Touch
+                View Portfolio
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -122,11 +132,10 @@ function Index() {
               What We Do
             </p>
             <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-              Services Built to <span className="text-gradient">Elevate</span> Your Brand
+              Creative Services for <span className="text-gradient">Nairobi Businesses</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              From first sketch to final cut — everything your business needs to
-              look world-class.
+              From catalogues, flyers and stationery to logos, websites and digital marketing, get the right creative support in Nairobi, Kenya.
             </p>
           </Reveal>
 
@@ -157,6 +166,24 @@ function Index() {
               );
             })}
           </div>
+          <Reveal className="mt-10 flex flex-col justify-center gap-3 sm:flex-row" delay={180}>
+            <a
+              href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a service in Nairobi.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Request a Quote on WhatsApp
+            </a>
+            <a
+              href={telLink()}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+            >
+              <Phone className="h-4 w-4" />
+              Call {SITE.phoneDisplay}
+            </a>
+          </Reveal>
         </div>
       </section>
 
@@ -217,10 +244,10 @@ function Index() {
                 A Studio Focused on <span className="text-gradient">Your Growth</span>
               </h2>
               <p className="mt-5 leading-relaxed text-muted-foreground">
-                Felix Creative Hub is a creative design studio focused on
-                delivering professional, unique and memorable designs that help
-                businesses grow. We combine strategy with craft — so every logo,
-                brand identity and video we create works as hard as you do.
+                Felix Creative Hub serves businesses in Nairobi, Kenya with
+                thoughtful print design, branding, video editing, website
+                development and digital marketing. We combine strategy with
+                craft so each project works as hard as your business does.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
@@ -231,9 +258,19 @@ function Index() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
+                  href={whatsappLink("Hello Felix Creative Hub! I'd like to discuss a project in Nairobi.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp Us
+                </a>
+                <a
                   href={telLink()}
                   className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
                 >
+                  <Phone className="h-4 w-4" />
                   Call {SITE.phoneDisplay}
                 </a>
               </div>
@@ -249,25 +286,31 @@ function Index() {
         <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="font-display text-4xl font-bold sm:text-5xl">
-              Have a Project in Mind? <span className="text-gradient">Let's Create.</span>
+              Need a Quote in Nairobi? <span className="text-gradient">Let's Create.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Tell us about your idea today and get a design partner who treats
-              your business like their own.
+              Contact Felix Creative Hub for print, design, branding and digital services across Nairobi, Kenya.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <a
-                href={whatsappLink()}
+                href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a project in Nairobi.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 sm:w-auto sm:px-8"
               >
                 <MessageCircle className="h-5 w-5" />
-                WhatsApp: {SITE.phoneDisplay}
+                WhatsApp for a Quote
+              </a>
+              <a
+                href={telLink()}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3.5 font-semibold backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:w-auto sm:px-8"
+              >
+                <Phone className="h-5 w-5" />
+                Call {SITE.phoneDisplay}
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-8 py-4 font-semibold backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3.5 font-semibold backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:w-auto sm:px-8"
               >
                 Send a Message
               </Link>

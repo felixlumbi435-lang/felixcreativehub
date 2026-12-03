@@ -6,6 +6,7 @@ import {
   Check,
   ArrowRight,
   MessageCircle,
+  Phone,
   Compass,
   PenTool,
   Rocket,
@@ -15,25 +16,25 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { Reveal } from "@/components/reveal";
-import { SERVICES, whatsappLink } from "@/lib/site";
+import { SERVICES, SITE, whatsappLink, telLink } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({ staticData: { sitemap: true },
   component: ServicesPage,
   head: () => ({
     meta: [
       {
-        title: "Services — Graphic Design, Branding & Video Editing | Felix Creative Hub",
+        title: "Design, Printing & Digital Services in Nairobi | Felix Creative Hub",
       },
       {
         name: "description",
         content:
-          "Logos, posters, flyers, banners, business cards, brand identity, corporate identity, promotional videos, business adverts and social media videos — professional creative services for growing businesses.",
+          "Catalogues, flyers, brochures, letterheads, business cards, posters, receipt books, banner printing, logo design, branding, video editing, websites and digital marketing in Nairobi, Kenya.",
       },
-      { property: "og:title", content: "Services — Felix Creative Hub" },
+      { property: "og:title", content: "Nairobi Design, Print & Digital Services — Felix Creative Hub" },
       {
         property: "og:description",
         content:
-          "Graphic design, branding and video editing services that make your business stand out.",
+          "Creative print, branding and online services for Nairobi businesses. Call or WhatsApp 0741 447740 for a quote.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -82,13 +83,30 @@ function ServicesPage() {
                 Our Services
               </p>
               <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">
-                Everything Your Brand Needs to{" "}
-                <span className="text-gradient">Stand Out</span>
+                Creative Services for{" "}
+                <span className="text-gradient">Nairobi Businesses</span>
               </h1>
               <p className="mt-5 text-muted-foreground sm:text-lg">
-                Three disciplines, one standard: world-class quality on every
-                deliverable.
+                From print-ready business materials to websites and digital marketing, find the right service for your business in Nairobi, Kenya.
               </p>
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                <a
+                  href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a service in Nairobi.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  Get a WhatsApp Quote
+                </a>
+                <a
+                  href={telLink()}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60"
+                >
+                  <Phone className="h-4 w-4" />
+                  Call {SITE.phoneDisplay}
+                </a>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -187,17 +205,26 @@ function ServicesPage() {
                 Ready to Start? <span className="text-gradient">Let's Talk.</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Get a quick quote on WhatsApp — we usually reply within minutes.
+                Tell us what your Nairobi business needs and request a quote directly.
               </p>
-              <a
-                href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a project.")}
+              <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                <a
+                href={whatsappLink("Hello Felix Creative Hub! I'd like a quote for a project in Nairobi.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_color-mix(in_oklab,var(--color-primary)_80%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 sm:px-8"
               >
                 <MessageCircle className="h-5 w-5" />
-                Request a Quote
+                WhatsApp for a Quote
               </a>
+                <a
+                  href={telLink()}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 sm:px-8"
+                >
+                  <Phone className="h-4 w-4" />
+                  Call {SITE.phoneDisplay}
+                </a>
+              </div>
             </Reveal>
           </div>
         </section>

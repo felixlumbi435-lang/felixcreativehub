@@ -7,6 +7,7 @@ import {
   MessageCircle,
   Mail,
   Phone,
+  MapPin,
 } from "lucide-react";
 import { SITE, SOCIALS, whatsappLink, telLink } from "@/lib/site";
 import { SERVICES } from "@/lib/site";
@@ -32,8 +33,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              A creative studio delivering professional, unique and memorable
-              designs that help businesses grow.
+              Print, design, branding and digital services for businesses in Nairobi, Kenya.
             </p>
             <div className="mt-6 flex gap-2">
               {SOCIALS.map((social, i) => {
@@ -104,6 +104,12 @@ export function SiteFooter() {
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
+                <span className="inline-flex items-center gap-2 text-muted-foreground">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  {SITE.location}
+                </span>
+              </li>
+              <li>
                 <a
                   href={telLink()}
                   className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
@@ -138,11 +144,11 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Felix Creative Hub. All rights
+            © {new Date().getFullYear()} {SITE.name}. All rights
             reserved.
           </p>
           <p className="tracking-[0.2em] uppercase">
-            Design · Branding · Video Editing
+            Design · Print · Digital · {SITE.location}
           </p>
         </div>
       </div>

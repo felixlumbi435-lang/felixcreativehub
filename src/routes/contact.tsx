@@ -26,13 +26,13 @@ export const Route = createFileRoute("/contact")({ staticData: { sitemap: true }
       {
         name: "description",
         content:
-          "Get in touch with Felix Creative Hub. Call or WhatsApp 0741 447 740, or send a message about your graphic design, branding or video editing project.",
+          `Get in touch with Felix Creative Hub in Nairobi, Kenya. Call or WhatsApp ${SITE.phoneDisplay} to request a quote for print, branding, video, web or digital services.`,
       },
       { property: "og:title", content: "Contact Felix Creative Hub" },
       {
         property: "og:description",
         content:
-          "Call or WhatsApp 0741 447 740, or send us a message about your project.",
+          `Serving Nairobi, Kenya. Call or WhatsApp ${SITE.phoneDisplay} to request a quote from Felix Creative Hub.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,8 +60,7 @@ function ContactPage() {
                 Let's Talk About Your <span className="text-gradient">Project</span>
               </h1>
               <p className="mt-5 text-muted-foreground sm:text-lg">
-                Choose whatever is easiest — WhatsApp, a phone call, or the
-                form below.
+                Serving Nairobi, Kenya. Choose whatever is easiest — WhatsApp, a phone call, or the form below.
               </p>
             </Reveal>
           </div>

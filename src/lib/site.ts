@@ -1,9 +1,11 @@
 export const SITE = {
-  name: "FELIX CREATIVE HUB",
-  headline: "We Bring Your Creative Ideas to Life.",
+  name: "Felix Creative Hub",
+  location: "Nairobi, Kenya",
+  whatsappUrl: "https://wa.me/254741447740",
+  headline: "Design, Print & Digital Services for Nairobi Businesses.",
   tagline:
-    "Your trusted creative partner for graphic design, branding, video editing and powerful visual communication.",
-  phoneDisplay: "0741 447 740",
+    "Catalogues, flyers, brochures, business stationery, posters, banners, logos, branding, video editing, websites and digital marketing for Nairobi businesses.",
+  phoneDisplay: "0741 447740",
   phoneTel: "+254741447740",
   email: "felixlumbi435@gmail.com",
   whatsappDefaultMessage:
@@ -11,7 +13,7 @@ export const SITE = {
 };
 
 export function whatsappLink(message: string = SITE.whatsappDefaultMessage) {
-  return `https://wa.me/254741447740?text=${encodeURIComponent(message)}`;
+  return `${SITE.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
 
 export function telLink() {
@@ -27,43 +29,39 @@ export const SOCIALS = [
 
 export const SERVICES = [
   {
-    id: "graphic-design",
-    title: "Graphic Design",
+    id: "print-design",
+    title: "Print Design & Stationery",
     blurb:
-      "Scroll-stopping designs that make your business impossible to ignore.",
+      "Print-ready materials that help Nairobi businesses present themselves clearly and professionally.",
     items: [
-      "Logos",
-      "Posters & flyers",
-      "Banners",
-      "Business cards",
-      "Social media designs",
-      "Advertising materials",
+      "Catalogues",
+      "Flyers & brochures",
+      "Letterheads & business cards",
+      "Posters",
+      "Receipt books",
+      "Banner printing",
     ],
   },
   {
-    id: "branding",
-    title: "Branding",
+    id: "branding-creative",
+    title: "Branding & Creative",
     blurb:
-      "A brand identity with the polish and consistency of the world's best.",
+      "Distinctive visual identity and video work shaped around your business.",
     items: [
-      "Brand identity",
-      "Business branding",
-      "Product branding",
-      "Corporate identity",
-      "Promotional branding",
+      "Logo design",
+      "Branding",
+      "Video editing",
     ],
   },
   {
-    id: "video-editing",
-    title: "Video Editing",
+    id: "digital-services",
+    title: "Digital & Online Services",
     blurb:
-      "Cinematic edits and adverts that turn viewers into paying customers.",
+      "Practical web and digital support to help your business reach more customers online.",
     items: [
-      "Promotional videos",
-      "Business adverts",
-      "Social media videos",
-      "Video production",
-      "Creative editing",
+      "Website development",
+      "Digital marketing",
+      "Online services",
     ],
   },
 ] as const;
