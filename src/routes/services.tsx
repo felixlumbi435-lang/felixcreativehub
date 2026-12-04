@@ -28,7 +28,7 @@ export const Route = createFileRoute("/services")({ staticData: { sitemap: true 
       {
         name: "description",
         content:
-          "Catalogues, flyers, brochures, letterheads, business cards, posters, receipt books, banner printing, logo design, branding, video editing, websites and digital marketing in Nairobi, Kenya.",
+          "Catalogues, flyers and brochures, letterheads and business cards, posters, receipt books, banner printing, logo design, branding, video editing, website development, digital marketing and online services in Nairobi, Kenya.",
       },
       { property: "og:title", content: "Nairobi Design, Print & Digital Services — Felix Creative Hub" },
       {

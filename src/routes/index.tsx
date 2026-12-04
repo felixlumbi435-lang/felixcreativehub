@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
       {
         name: "description",
         content:
-          "Felix Creative Hub offers catalogues, flyers, brochures, stationery, posters, banner printing, logo design, branding, video editing, website development and digital marketing in Nairobi, Kenya.",
+          "Felix Creative Hub offers catalogues, flyers and brochures, letterheads and business cards, posters, receipt books, banner printing, logo design, branding, video editing, website development, digital marketing and online services in Nairobi, Kenya.",
       },
       { property: "og:title", content: "Felix Creative Hub | Nairobi Design, Print & Digital Services" },
       {
@@ -157,6 +157,13 @@ function Index() {
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                       {service.blurb}
                     </p>
+                    <ul className="mt-5 grid gap-x-3 gap-y-2 border-t border-border pt-5 text-sm text-muted-foreground sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                      {service.items.map((item) => (
+                        <li key={item} className="leading-snug">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                     <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-glow">
                       Learn more
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

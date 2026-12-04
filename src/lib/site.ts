@@ -4,7 +4,7 @@ export const SITE = {
   whatsappUrl: "https://wa.me/254741447740",
   headline: "Design, Print & Digital Services for Nairobi Businesses.",
   tagline:
-    "Catalogues, flyers, brochures, business stationery, posters, banners, logos, branding, video editing, websites and digital marketing for Nairobi businesses.",
+    "Catalogues, flyers & brochures, letterheads & business cards, posters, receipt books, banner printing, logo design, branding, video editing, website development, digital marketing and online services for Nairobi businesses.",
   phoneDisplay: "0741 447740",
   phoneTel: "+254741447740",
   email: "felixlumbi435@gmail.com",
