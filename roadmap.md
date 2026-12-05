@@ -3,8 +3,8 @@
 ## Done
 - Enable Lovable Cloud (database, auth, storage)
 
-## In progress
-- [ ] Strengthen Nairobi visibility and quote conversion with exact business details
+## Completed work
+- [x] Strengthen Nairobi visibility and quote conversion with exact business details
 - [x] Design system (royal blue / black / white, Space Grotesk + DM Sans)
 - [x] Generate imagery: hero + sample portfolio pieces + about image
 - [x] Migration: portfolio_items, contact_messages tables + RLS + grants + seed rows
