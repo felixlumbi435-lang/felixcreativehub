@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X, MessageCircle, Phone } from "lucide-react";
 import { SITE, whatsappLink, telLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import fchLogo from "@/assets/felix-creative-hub-logo-white.png.asset.json";
+import fchLogo from "@/assets/felix-creative-hub-logo.png.asset.json";
 
 const NAV = [
   { label: "Home", to: "/" },

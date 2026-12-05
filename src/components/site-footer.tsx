@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { SITE, SOCIALS, whatsappLink, telLink } from "@/lib/site";
 import { SERVICES } from "@/lib/site";
-import fchLogo from "@/assets/felix-creative-hub-logo-white.png.asset.json";
+import fchLogo from "@/assets/felix-creative-hub-logo.png.asset.json";
 
 const SOCIAL_ICONS = [Instagram, Facebook, Music2, Twitter];
 
