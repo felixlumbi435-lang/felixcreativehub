@@ -138,7 +138,7 @@ export function PortfolioGrid({
               <ArtImage
                 src={item.image_url}
                 alt={item.title}
-                className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6">
